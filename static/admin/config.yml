@@ -27,9 +27,26 @@ collections:
         file: content/site.json
         format: json
         fields:
-          - label: Ім'я
+          - label: Ім'я (латиницею)
             name: name
             widget: string
+          - label: Ім'я українською
+            name: name_uk
+            widget: string
+            required: false
+          - label: Адреса сайту
+            name: site_url
+            widget: string
+            hint: Повна адреса, напр. https://pavlopirogov.netlify.app — для карти сайту й пошукових систем.
+          - label: Код підтвердження Google Search Console
+            name: google_verification
+            widget: string
+            required: false
+            hint: Лише значення content="…" з мета-тегу Google.
+          - label: Код підтвердження Bing Webmaster
+            name: bing_verification
+            widget: string
+            required: false
           - label: Email
             name: email
             widget: string

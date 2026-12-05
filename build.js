@@ -8,7 +8,7 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8'));
 const ON_NETLIFY = !!process.env.NETLIFY;
-const SITE_URL = (process.env.URL || '').replace(/\/$/, '');
+const SITE_URL = (process.env.URL || site.site_url || '').replace(/\/$/, '');
 const LANGS = { en: { prefix: '/', html: 'en', other: 'uk', label: 'EN' }, uk: { prefix: '/uk/', html: 'uk', other: 'en', label: 'UA' } };
 const COLORS = ['coral', 'butter', 'mint', 'grey', 'ink', 'lavender', 'blue'];
 
@@ -29,7 +29,7 @@ const catText = (c, lang) => c['text_' + lang] || c.text_en || '';
 const cats = (site.categories || []).filter((c) => c && (c.works || []).length).map((c) => ({ ...c, slug: slugify(c.slug || c.title_en) }));
 const catUrl = (c, lang) => `${LANGS[lang].prefix}work/${c.slug}/`;
 
-function layout({ lang, title, desc, body, alt, ogImage, pageClass = '' }) {
+function layout({ lang, title, desc, body, alt, ogImage, pageClass = '', jsonLd = null }) {
   const L = LANGS[lang];
   const other = LANGS[L.other];
   const canon = (p) => (SITE_URL ? SITE_URL + p : p);
@@ -40,11 +40,20 @@ function layout({ lang, title, desc, body, alt, ogImage, pageClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${site.google_verification ? `<meta name="google-site-verification" content="${esc(site.google_verification)}">` : ''}
+${site.bing_verification ? `<meta name="msvalidate.01" content="${esc(site.bing_verification)}">` : ''}
+<link rel="canonical" href="${esc(canon(alt[lang]))}">
 <link rel="alternate" hreflang="${L.html}" href="${esc(canon(alt[lang]))}">
 <link rel="alternate" hreflang="${other.html}" href="${esc(canon(alt[L.other]))}">
+<link rel="alternate" hreflang="x-default" href="${esc(canon(alt.en))}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="${lang === 'uk' ? 'uk_UA' : 'en_US'}">
+<meta property="og:url" content="${esc(canon(alt[lang]))}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-${ogImage ? `<meta property="og:image" content="${esc(canon(ogImage))}">` : ''}
+${ogImage ? `<meta property="og:image" content="${esc(canon(safeUrl(ogImage)))}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
+${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 <meta name="theme-color" content="#2546d6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +127,25 @@ function home(lang) {
   <h2>${esc(t(lang, 'about_title'))}</h2>
   <p>${esc(t(lang, 'about_text'))}</p>
 </section>`;
-  return layout({ lang, title: `${site.name} — ${t(lang, 'role')}`, desc: t(lang, 'hero_text'), body, alt: { en: '/', uk: '/uk/' }, ogImage: site.hero_image, pageClass: 'home' });
+  const displayName = lang === 'uk' && site.name_uk ? `${site.name_uk} (${site.name})` : site.name;
+  const abs = (p) => (SITE_URL ? SITE_URL + p : p);
+  // Structured data: tells search engines this is a person offering retouching services.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: site.name,
+    alternateName: site.name_uk || undefined,
+    description: t(lang, 'hero_text'),
+    url: abs(LANGS[lang].prefix),
+    image: site.hero_image ? abs(safeUrl(site.hero_image)) : undefined,
+    email: site.email,
+    sameAs: site.linkedin ? [safeUrl(site.linkedin)] : undefined,
+    founder: { '@type': 'Person', name: site.name, jobTitle: t(lang, 'role') },
+    areaServed: 'Worldwide',
+    knowsLanguage: ['en', 'uk'],
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: t(lang, 'works_title'), itemListElement: cats.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: catTitle(c, lang), description: catText(c, lang) } })) },
+  };
+  return layout({ lang, title: `${displayName} — ${t(lang, 'role')}`, desc: t(lang, 'hero_text'), body, alt: { en: '/', uk: '/uk/' }, ogImage: site.hero_image, pageClass: 'home', jsonLd });
 }
 
 function category(c, lang, idx) {
@@ -176,5 +203,16 @@ for (const lang of ['en', 'uk']) {
   cats.forEach((c, i) => write(catUrl(c, lang), category(c, lang, i)));
 }
 const urls = ['en', 'uk'].flatMap((l) => [LANGS[l].prefix, ...cats.map((c) => catUrl(c, l))]);
-if (SITE_URL) fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE_URL}${u}</loc></url>`).join('')}</urlset>`);
+// Sitemap with EN/UA alternates and the images of each page; robots.txt points crawlers at it and away from /admin.
+const pairs = [{ en: '/', uk: '/uk/', imgs: [site.hero_image] }, ...cats.map((c) => ({ en: catUrl(c, 'en'), uk: catUrl(c, 'uk'), imgs: c.works.map((w) => w.image) }))];
+const today = new Date().toISOString().slice(0, 10);
+const xmlEsc = (s) => esc(s);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pairs.flatMap((p) => ['en', 'uk'].map((l) => `<url><loc>${xmlEsc(SITE_URL + p[l])}</loc><lastmod>${today}</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(SITE_URL + p.en)}"/><xhtml:link rel="alternate" hreflang="uk" href="${xmlEsc(SITE_URL + p.uk)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(SITE_URL + p.en)}"/>
+${p.imgs.filter((i) => safeUrl(i) !== '#').map((i) => `<image:image><image:loc>${xmlEsc(SITE_URL + i)}</image:loc></image:image>`).join('')}</url>`)).join('\n')}
+</urlset>`;
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`Built ${urls.length} pages, ${cats.length} categories, ${cats.reduce((a, c) => a + c.works.length, 0)} works → dist/`);

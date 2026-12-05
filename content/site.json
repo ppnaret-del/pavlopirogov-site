@@ -1,5 +1,7 @@
 {
   "name": "Pavlo Pirogov",
+  "name_uk": "Павло Пирогов",
+  "site_url": "https://pavlopirogov.netlify.app",
   "email": "ppnaret@gmail.com",
   "linkedin": "https://www.linkedin.com/in/pavlo-pirogov",
   "hero_image": "/videos/hero-jewelry.jpg",
@@ -453,5 +455,7 @@
         }
       ]
     }
-  ]
+  ],
+  "google_verification": "",
+  "bing_verification": ""
 }

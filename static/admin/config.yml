@@ -2,7 +2,7 @@
 # Netlify then rebuilds the site automatically (about a minute).
 backend:
   name: github
-  repo: GITHUB_USER/pavlopirogov-site   # ← replaced with the real GitHub login during setup
+  repo: ranamaj/pavlopirogov-site
   branch: main
   commit_messages:
     update: "Оновлено {{slug}} через адмінку"

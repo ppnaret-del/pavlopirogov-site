@@ -4,6 +4,7 @@
   "site_url": "https://pavlopirogov.netlify.app",
   "email": "ppnaret@gmail.com",
   "linkedin": "https://www.linkedin.com/in/pavlo-pirogov",
+  "telegram": "@PavloRetoucher",
   "hero_image": "/videos/hero-jewelry.jpg",
   "hero_video": "/videos/hero-jewelry.mp4",
   "en": {
@@ -18,7 +19,11 @@
     "cta": "Write to me",
     "works_word": "works",
     "all_works": "All work",
-    "back": "Back to all work"
+    "back": "Back to all work",
+    "seo_title": "Pavlo Pirogov — Photo Retoucher | Beauty, Jewelry & E‑commerce Retouching",
+    "seo_description": "Professional photo retouching by Pavlo Pirogov: beauty and portrait retouching, jewelry and watch retouching, Amazon e‑commerce images, ghost mannequin, photo restoration and AI campaigns. Freelance, worldwide.",
+    "seo_keywords": "photo retoucher, photo retouching, retouching services, beauty retouching, portrait retouching, skin retouching, jewelry retouching, watch retouching, product photo editing, e-commerce photo editing, Amazon listing images, ghost mannequin, photo restoration, photo manipulation, background removal, AI product photos, freelance retoucher",
+    "cat_desc_suffix": "Retouching portfolio of Pavlo Pirogov."
   },
   "uk": {
     "role": "Ретушер фотографій",
@@ -32,7 +37,11 @@
     "cta": "Написати мені",
     "works_word": "робіт",
     "all_works": "Усі роботи",
-    "back": "До всіх робіт"
+    "back": "До всіх робіт",
+    "seo_title": "Павло Пирогов — ретушер фотографій | Б'юті, ювелірна та предметна ретуш",
+    "seo_description": "Професійна ретуш фото від Павла Пирогова: б'юті та портретна ретуш, ретуш ювелірних виробів і годинників, фото для маркетплейсів, манекен-невидимка, реставрація старих фото та AI-кампанії. Працюю віддалено.",
+    "seo_keywords": "ретушер, ретуш фото, ретуш фотографій, обробка фото, б'юті ретуш, портретна ретуш, ретуш шкіри, ретуш ювелірних виробів, предметна ретуш, фото для маркетплейсів, інфографіка для маркетплейсів, манекен-невидимка, реставрація фото, фотоманіпуляція, видалення фону, ретушер онлайн",
+    "cat_desc_suffix": "Портфоліо ретушера Павла Пирогова."
   },
   "categories": [
     {

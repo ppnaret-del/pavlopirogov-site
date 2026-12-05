@@ -27,6 +27,7 @@ const t = (lang, key) => (site[lang] && site[lang][key]) || site.en[key] || '';
 const catTitle = (c, lang) => c['title_' + lang] || c.title_en || c.title_uk || '';
 const catText = (c, lang) => c['text_' + lang] || c.text_en || '';
 const cats = (site.categories || []).filter((c) => c && (c.works || []).length).map((c) => ({ ...c, slug: slugify(c.slug || c.title_en) }));
+const tgUrl = (h) => { const n = String(h || '').trim().replace(/^@/, '').replace(/^https?:\/\/t\.me\//i, ''); return /^[A-Za-z0-9_]{4,32}$/.test(n) ? `https://t.me/${n}` : ''; };
 const catUrl = (c, lang) => `${LANGS[lang].prefix}work/${c.slug}/`;
 
 function layout({ lang, title, desc, body, alt, ogImage, pageClass = '', jsonLd = null }) {
@@ -40,6 +41,7 @@ function layout({ lang, title, desc, body, alt, ogImage, pageClass = '', jsonLd 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${t(lang, 'seo_keywords') ? `<meta name="keywords" content="${esc(t(lang, 'seo_keywords'))}">` : ''}
 ${site.google_verification ? `<meta name="google-site-verification" content="${esc(site.google_verification)}">` : ''}
 ${site.bing_verification ? `<meta name="msvalidate.01" content="${esc(site.bing_verification)}">` : ''}
 <link rel="canonical" href="${esc(canon(alt[lang]))}">
@@ -91,6 +93,7 @@ function contact(lang) {
   <div class="contact-links">
     <a class="btn btn-light" href="mailto:${esc(site.email)}">${esc(t(lang, 'cta'))}</a>
     <button class="mail" type="button" data-copy="${esc(site.email)}" data-done="${lang === 'uk' ? 'Скопійовано' : 'Copied'}">${esc(site.email)}</button>
+    ${tgUrl(site.telegram) ? `<a class="btn btn-ghost" href="${esc(tgUrl(site.telegram))}" target="_blank" rel="noopener noreferrer">Telegram @${esc(tgUrl(site.telegram).slice(13))}</a>` : ''}
     ${site.linkedin ? `<a class="btn btn-ghost" href="${esc(safeUrl(site.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
   </div>
 </section>`;
@@ -139,13 +142,13 @@ function home(lang) {
     url: abs(LANGS[lang].prefix),
     image: site.hero_image ? abs(safeUrl(site.hero_image)) : undefined,
     email: site.email,
-    sameAs: site.linkedin ? [safeUrl(site.linkedin)] : undefined,
+    sameAs: [site.linkedin && safeUrl(site.linkedin), tgUrl(site.telegram)].filter((u) => u && u !== '#'),
     founder: { '@type': 'Person', name: site.name, jobTitle: t(lang, 'role') },
     areaServed: 'Worldwide',
     knowsLanguage: ['en', 'uk'],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: t(lang, 'works_title'), itemListElement: cats.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: catTitle(c, lang), description: catText(c, lang) } })) },
   };
-  return layout({ lang, title: `${displayName} — ${t(lang, 'role')}`, desc: t(lang, 'hero_text'), body, alt: { en: '/', uk: '/uk/' }, ogImage: site.hero_image, pageClass: 'home', jsonLd });
+  return layout({ lang, title: t(lang, 'seo_title') || `${displayName} — ${t(lang, 'role')}`, desc: t(lang, 'seo_description') || t(lang, 'hero_text'), body, alt: { en: '/', uk: '/uk/' }, ogImage: site.hero_image, pageClass: 'home', jsonLd });
 }
 
 function category(c, lang, idx) {
@@ -178,7 +181,7 @@ function category(c, lang, idx) {
   <button class="lb-p" type="button" aria-label="${lang === 'uk' ? 'Попередня' : 'Previous'}">‹</button>
   <button class="lb-n" type="button" aria-label="${lang === 'uk' ? 'Наступна' : 'Next'}">›</button>
 </dialog>`;
-  return layout({ lang, title: `${catTitle(c, lang)} — ${site.name}`, desc: catText(c, lang), body, alt: { en: catUrl(c, 'en'), uk: catUrl(c, 'uk') }, ogImage: c.cover, pageClass: 'cat' });
+  return layout({ lang, title: `${catTitle(c, lang)} — ${t(lang, 'role')} ${lang === 'uk' && site.name_uk ? site.name_uk : site.name}`, desc: `${catText(c, lang)} ${t(lang, 'cat_desc_suffix')}`.trim(), body, alt: { en: catUrl(c, 'en'), uk: catUrl(c, 'uk') }, ogImage: c.cover, pageClass: 'cat' });
 }
 
 function copyDir(from, to) {

@@ -54,6 +54,10 @@ collections:
             name: linkedin
             widget: string
             required: false
+          - label: Telegram (нік, напр. @PavloRetoucher)
+            name: telegram
+            widget: string
+            required: false
           - label: Головне фото (праворуч у шапці; для відео — його обкладинка)
             name: hero_image
             widget: image
@@ -116,6 +120,10 @@ collections:
               - { label: Слово «робіт» біля числа, name: works_word, widget: string }
               - { label: Посилання «Усі роботи», name: all_works, widget: string }
               - { label: Посилання «Назад», name: back, widget: string }
+              - { label: "Пошук: заголовок головної (до ~65 знаків)", name: seo_title, widget: string, required: false }
+              - { label: "Пошук: опис головної (до ~160 знаків)", name: seo_description, widget: text, required: false }
+              - { label: "Пошук: ключові слова через кому", name: seo_keywords, widget: text, required: false }
+              - { label: "Пошук: доповнення до опису розділів", name: cat_desc_suffix, widget: string, required: false }
           - label: Тексти українською
             name: uk
             widget: object

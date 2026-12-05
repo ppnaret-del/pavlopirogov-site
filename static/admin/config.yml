@@ -1,0 +1,100 @@
+# Decap CMS — the editor at /admin. Every save is a commit to GitHub;
+# Netlify then rebuilds the site automatically (about a minute).
+backend:
+  name: github
+  repo: GITHUB_USER/pavlopirogov-site   # ← replaced with the real GitHub login during setup
+  branch: main
+  commit_messages:
+    update: "Оновлено {{slug}} через адмінку"
+    uploadMedia: "Завантажено {{path}}"
+
+# For editing on this computer without logging in: run `npx decap-server`, then open http://localhost:8080/admin/
+local_backend: true
+
+locale: uk
+site_url: /
+display_url: /
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: site
+    label: Сайт
+    editor: { preview: false }
+    files:
+      - name: content
+        label: Роботи, розділи й тексти
+        file: content/site.json
+        format: json
+        fields:
+          - label: Ім'я
+            name: name
+            widget: string
+          - label: Email
+            name: email
+            widget: string
+          - label: LinkedIn
+            name: linkedin
+            widget: string
+            required: false
+          - label: Головне фото (праворуч у шапці)
+            name: hero_image
+            widget: image
+          - label: Розділи
+            name: categories
+            widget: list
+            label_singular: розділ
+            summary: "{{fields.title_uk}} / {{fields.title_en}}"
+            collapsed: true
+            hint: Перетягуйте розділи, щоб змінити порядок на сайті. Розділ без робіт на сайті не показується.
+            fields:
+              - { label: Адреса сторінки (латиницею, напр. food-retouch), name: slug, widget: string }
+              - label: Колір плитки
+                name: color
+                widget: select
+                default: grey
+                options:
+                  - { label: Кораловий, value: coral }
+                  - { label: Жовтий, value: butter }
+                  - { label: М'ятний, value: mint }
+                  - { label: Світло-сірий, value: grey }
+                  - { label: Лавандовий, value: lavender }
+                  - { label: Синій, value: blue }
+                  - { label: Темний, value: ink }
+              - { label: Назва (англ.), name: title_en, widget: string }
+              - { label: Назва (укр.), name: title_uk, widget: string }
+              - { label: Опис (англ.), name: text_en, widget: text }
+              - { label: Опис (укр.), name: text_uk, widget: text }
+              - { label: Обкладинка плитки, name: cover, widget: image }
+              - label: Роботи
+                name: works
+                widget: list
+                label_singular: роботу
+                summary: "{{fields.image}}"
+                hint: Перетягуйте, щоб змінити порядок. Назви необов'язкові.
+                fields:
+                  - { label: Зображення, name: image, widget: image }
+                  - { label: Назва (англ.), name: title_en, widget: string, required: false }
+                  - { label: Назва (укр.), name: title_uk, widget: string, required: false }
+          - label: Тексти англійською
+            name: en
+            widget: object
+            collapsed: true
+            fields: &texts
+              - { label: Підпис під іменем, name: role, widget: string }
+              - { label: Заголовок на головній, name: hero_title, widget: string }
+              - { label: Текст на головній, name: hero_text, widget: text }
+              - { label: Назва блоку робіт, name: works_title, widget: string }
+              - { label: Заголовок «Про мене», name: about_title, widget: string }
+              - { label: Текст «Про мене», name: about_text, widget: text }
+              - { label: Заголовок контактів, name: contact_title, widget: string }
+              - { label: Текст контактів, name: contact_text, widget: text }
+              - { label: Кнопка «Написати», name: cta, widget: string }
+              - { label: Слово «робіт» біля числа, name: works_word, widget: string }
+              - { label: Посилання «Усі роботи», name: all_works, widget: string }
+              - { label: Посилання «Назад», name: back, widget: string }
+          - label: Тексти українською
+            name: uk
+            widget: object
+            collapsed: true
+            fields: *texts

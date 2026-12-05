@@ -1,0 +1,450 @@
+{
+  "name": "Pavlo Pirogov",
+  "email": "ppnaret@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/pavlo-pirogov",
+  "hero_image": "/images/works/ai-campaigns/solene.jpg",
+  "en": {
+    "role": "Photo retoucher",
+    "hero_title": "Colour‑true retouching for brands that sell",
+    "hero_text": "Beauty, jewelry, e‑commerce, restoration and AI campaigns. Nine services, one consistent finish.",
+    "works_title": "Work",
+    "about_title": "About",
+    "about_text": "I'm Pavlo Pirogov, a photo retoucher. I work with brands, online stores and photographers: from skin and jewelry retouching to marketplace listings, restoration and full AI-assisted campaigns. Every image is checked at 100% before it leaves my desk.",
+    "contact_title": "Send a test image",
+    "contact_text": "Tell me about your project or send one photo — I'll show you what it can become.",
+    "cta": "Write to me",
+    "works_word": "works",
+    "all_works": "All work",
+    "back": "Back to all work"
+  },
+  "uk": {
+    "role": "Ретушер фотографій",
+    "hero_title": "Ретуш із правдивим кольором для брендів, що продають",
+    "hero_text": "Б'юті, ювелірка, маркетплейси, реставрація та AI-кампанії. Дев'ять послуг — одна якість.",
+    "works_title": "Роботи",
+    "about_title": "Про мене",
+    "about_text": "Я Павло Пирогов, ретушер фотографій. Працюю з брендами, онлайн-магазинами та фотографами: від ретуші шкіри та ювелірних виробів до карток для маркетплейсів, реставрації та повних AI-кампаній. Кожне зображення перевіряю на 100% масштабі, перш ніж віддати клієнту.",
+    "contact_title": "Надішліть тестове фото",
+    "contact_text": "Розкажіть про проєкт або надішліть одне фото — покажу, яким воно може стати.",
+    "cta": "Написати мені",
+    "works_word": "робіт",
+    "all_works": "Усі роботи",
+    "back": "До всіх робіт"
+  },
+  "categories": [
+    {
+      "slug": "portrait-beauty",
+      "color": "coral",
+      "title_en": "Portrait & Beauty",
+      "title_uk": "Портретна та б'юті-ретуш",
+      "text_en": "Natural skin retouching without the plastic look, plus wedding and group photo editing.",
+      "text_uk": "Природна ретуш шкіри без «пластику», обробка весільних і групових фото.",
+      "cover": "/images/works/portrait-beauty/photo-retoucher-11.jpg",
+      "works": [
+        {
+          "image": "/images/works/portrait-beauty/photo-retoucher-11.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/portrait-beauty/photo-retoucher-12.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/portrait-beauty/photo-retoucher-14.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/portrait-beauty/photo-retoucher-18.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/portrait-beauty/wedding-photo-03.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/portrait-beauty/wedding-photo-06.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/portrait-beauty/wedding-photo-07.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "jewelry-watches",
+      "color": "butter",
+      "title_en": "Jewelry & Watches",
+      "title_uk": "Ювелірка та годинники",
+      "text_en": "Clean metal, true-colour stones and sharp details for catalogues and marketplaces.",
+      "text_uk": "Чистий метал, правдиві кольори каміння та чіткі деталі для каталогів і маркетплейсів.",
+      "cover": "/images/works/jewelry-watches/jewelry-earrings-4.jpg",
+      "works": [
+        {
+          "image": "/images/works/jewelry-watches/earrings-08.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/gem-002.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/gem-003.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/jewelry-brooch-6.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/jewelry-coulomb-5.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/jewelry-earrings-2.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/jewelry-earrings-4.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/jewelry-ring-1.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/jewelry-ring-3.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/watch-010.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/watch-08.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/bracelet-005.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/jewelry-watches/rting-002.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "ai-campaigns",
+      "color": "mint",
+      "title_en": "AI Campaigns",
+      "title_uk": "AI-кампанії",
+      "text_en": "Complete visual campaigns for brands, generated with AI and finished by hand.",
+      "text_uk": "Цілісні рекламні кампанії для брендів: генерація AI та ручне доведення.",
+      "cover": "/images/works/ai-campaigns/maison-vela.jpg",
+      "works": [
+        {
+          "image": "/images/works/ai-campaigns/alto-roast.jpg",
+          "title_en": "Alto Roast",
+          "title_uk": "Alto Roast"
+        },
+        {
+          "image": "/images/works/ai-campaigns/ardene.jpg",
+          "title_en": "Ardene",
+          "title_uk": "Ardene"
+        },
+        {
+          "image": "/images/works/ai-campaigns/aurellia.jpg",
+          "title_en": "Aurellia",
+          "title_uk": "Aurellia"
+        },
+        {
+          "image": "/images/works/ai-campaigns/elisia-pet.jpg",
+          "title_en": "Elisia Pet",
+          "title_uk": "Elisia Pet"
+        },
+        {
+          "image": "/images/works/ai-campaigns/ivoire.jpg",
+          "title_en": "Ivoire",
+          "title_uk": "Ivoire"
+        },
+        {
+          "image": "/images/works/ai-campaigns/luma-rose.jpg",
+          "title_en": "Luma Rose",
+          "title_uk": "Luma Rose"
+        },
+        {
+          "image": "/images/works/ai-campaigns/lumen-house.jpg",
+          "title_en": "Lumen House",
+          "title_uk": "Lumen House"
+        },
+        {
+          "image": "/images/works/ai-campaigns/maison-vela.jpg",
+          "title_en": "Maison Vela",
+          "title_uk": "Maison Vela"
+        },
+        {
+          "image": "/images/works/ai-campaigns/noir-cacao.jpg",
+          "title_en": "Noir Cacao",
+          "title_uk": "Noir Cacao"
+        },
+        {
+          "image": "/images/works/ai-campaigns/nova-lens.jpg",
+          "title_en": "Nova Lens",
+          "title_uk": "Nova Lens"
+        },
+        {
+          "image": "/images/works/ai-campaigns/solene.jpg",
+          "title_en": "Solene",
+          "title_uk": "Solene"
+        },
+        {
+          "image": "/images/works/ai-campaigns/velora.jpg",
+          "title_en": "Velora",
+          "title_uk": "Velora"
+        }
+      ]
+    },
+    {
+      "slug": "ecommerce",
+      "color": "grey",
+      "title_en": "E‑commerce Listings",
+      "title_uk": "Картки для маркетплейсів",
+      "text_en": "Amazon-ready listing images: infographics, lifestyle scenes and product details.",
+      "text_uk": "Зображення для Amazon та інших маркетплейсів: інфографіка, lifestyle-сцени, деталі товару.",
+      "cover": "/images/works/ecommerce/amazon-01.jpg",
+      "works": [
+        {
+          "image": "/images/works/ecommerce/amazon-01.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ecommerce/amazon-02.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ecommerce/amazon-03.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ecommerce/amazon-04.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ecommerce/amazon-05.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "ghost-mannequin",
+      "color": "ink",
+      "title_en": "Ghost Mannequin",
+      "title_uk": "Манекен-невидимка",
+      "text_en": "Invisible mannequin effect for apparel: model removed, garment shape rebuilt.",
+      "text_uk": "Ефект невидимого манекена для одягу: модель прибрана, форма виробу відновлена.",
+      "cover": "/images/works/ghost-mannequin/model-out-1.jpg",
+      "works": [
+        {
+          "image": "/images/works/ghost-mannequin/model-out-1.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ghost-mannequin/model-out-2.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ghost-mannequin/model-out-3.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/ghost-mannequin/model-out-4.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "mockups",
+      "color": "lavender",
+      "title_en": "Product Mockups",
+      "title_uk": "Мокапи продуктів",
+      "text_en": "Realistic packaging and branding presentations with editable PSD files.",
+      "text_uk": "Реалістичні презентації упаковки та брендингу з редагованими PSD-файлами.",
+      "cover": "/images/works/mockups/mockup-1.jpg",
+      "works": [
+        {
+          "image": "/images/works/mockups/mockup-1.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/mockups/mockup-2.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/mockups/mockup-3.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/mockups/mockup-4.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "restoration",
+      "color": "butter",
+      "title_en": "Vintage Restoration",
+      "title_uk": "Реставрація",
+      "text_en": "Old prints, posters and antique objects brought back to life.",
+      "text_uk": "Старі фото, постери та антикварні речі — знову як нові.",
+      "cover": "/images/works/restoration/poster-01.jpg",
+      "works": [
+        {
+          "image": "/images/works/restoration/antique-003.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/restoration/antique-005.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/restoration/bracelet-002.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/restoration/poster-01.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/restoration/poster-03.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/restoration/poster-06.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/restoration/poster-08.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "enhancement",
+      "color": "mint",
+      "title_en": "Photo Enhancement",
+      "title_uk": "Покращення якості",
+      "text_en": "Blurry, noisy and low-resolution photos made sharp and clean.",
+      "text_uk": "Розмиті, шумні та малі фото стають чіткими й чистими.",
+      "cover": "/images/works/enhancement/blur-04.jpg",
+      "works": [
+        {
+          "image": "/images/works/enhancement/blur-03.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/enhancement/blur-04.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/enhancement/blur-07.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/enhancement/blur-10.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/enhancement/blur-11.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/enhancement/blur-12.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/enhancement/blur-9.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    },
+    {
+      "slug": "manipulation",
+      "color": "coral",
+      "title_en": "Photo Manipulation",
+      "title_uk": "Фотоманіпуляції",
+      "text_en": "Object removal, compositing and background replacement that look untouched.",
+      "text_uk": "Видалення об'єктів, колажування та заміна фону — непомітно для ока.",
+      "cover": "/images/works/manipulation/remove-01.jpg",
+      "works": [
+        {
+          "image": "/images/works/manipulation/remove-01.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/manipulation/remove-02.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/manipulation/remove-03.jpg",
+          "title_en": "",
+          "title_uk": ""
+        },
+        {
+          "image": "/images/works/manipulation/remove-04.jpg",
+          "title_en": "",
+          "title_uk": ""
+        }
+      ]
+    }
+  ]
+}

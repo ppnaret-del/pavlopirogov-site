@@ -1,0 +1,5 @@
+dist/
+design-preview/
+node_modules/
+.claude/
+.netlify/

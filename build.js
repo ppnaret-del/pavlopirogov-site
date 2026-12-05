@@ -13,10 +13,13 @@ const LANGS = { en: { prefix: '/', html: 'en', other: 'uk', label: 'EN' }, uk: {
 const COLORS = ['coral', 'butter', 'mint', 'grey', 'ink', 'lavender', 'blue'];
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+// Only site-relative paths and http(s) links survive; anything else (javascript:, data:, …) becomes '#'.
+const safeUrl = (u) => (/^(\/(?!\/)|https?:\/\/)/i.test(String(u || '').trim()) ? String(u).trim() : '#');
+const slugify =(s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 // Netlify Image CDN resizes and converts to WebP/AVIF on the fly, also for images uploaded later through /admin.
 const img = (src, w) => {
-  if (!src) return '';
+  src = safeUrl(src);
+  if (src === '#') return '';
   if (!ON_NETLIFY || /^https?:/.test(src)) return src;
   return `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&q=80`;
 };
@@ -79,7 +82,7 @@ function contact(lang) {
   <div class="contact-links">
     <a class="btn btn-light" href="mailto:${esc(site.email)}">${esc(t(lang, 'cta'))}</a>
     <button class="mail" type="button" data-copy="${esc(site.email)}" data-done="${lang === 'uk' ? 'Скопійовано' : 'Copied'}">${esc(site.email)}</button>
-    ${site.linkedin ? `<a class="btn btn-ghost" href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}
+    ${site.linkedin ? `<a class="btn btn-ghost" href="${esc(safeUrl(site.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
   </div>
 </section>`;
 }
@@ -104,7 +107,7 @@ function home(lang) {
     <div class="hero-cta"><a class="btn btn-light" href="#work">${esc(t(lang, 'works_title'))} · ${total}</a><a class="btn btn-ghost" href="#contact">${esc(t(lang, 'cta'))}</a></div>
   </div>
   <figure class="pick">${site.hero_video
-    ? `<video src="${esc(site.hero_video)}" poster="${esc(img(site.hero_image, 1400))}" autoplay muted loop playsinline preload="auto" aria-label="${lang === 'uk' ? 'Відео: ретуш ювелірних виробів' : 'Video: jewelry retouching'}"></video>`
+    ? `<video src="${esc(safeUrl(site.hero_video))}" poster="${esc(img(site.hero_image, 1400))}" autoplay muted loop playsinline preload="auto" aria-label="${lang === 'uk' ? 'Відео: ретуш ювелірних виробів' : 'Video: jewelry retouching'}"></video>`
     : `<img src="${esc(img(site.hero_image || cats[0].cover, 1400))}" alt="" fetchpriority="high">`}</figure>
 </section>
 <section class="work" id="work" aria-labelledby="work-h">
@@ -125,8 +128,8 @@ function category(c, lang, idx) {
     const title = w['title_' + lang] || w.title_en || '';
     const alt = title || `${catTitle(c, lang)} ${i + 1}`;
     if (w.video) {
-      return `<a class="shot is-video" href="${esc(w.video)}" data-video="1" data-i="${i}" data-title="${esc(title)}">
-  <video src="${esc(w.video)}" poster="${esc(img(w.image, 900))}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video><i class="play" aria-hidden="true"></i>${title ? `<span>${esc(title)}</span>` : ''}
+      return `<a class="shot is-video" href="${esc(safeUrl(w.video))}" data-video="1" data-i="${i}" data-title="${esc(title)}">
+  <video src="${esc(safeUrl(w.video))}" poster="${esc(img(w.image, 900))}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video><i class="play" aria-hidden="true"></i>${title ? `<span>${esc(title)}</span>` : ''}
 </a>`;
     }
     return `<a class="shot" href="${esc(img(w.image, 2000))}" data-i="${i}" data-title="${esc(title)}">
@@ -164,7 +167,9 @@ function write(p, html) {
   fs.writeFileSync(f, html);
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
+// Empty dist/ but keep the folder itself (Windows refuses to delete a folder a local server is serving).
+fs.mkdirSync(OUT, { recursive: true });
+for (const e of fs.readdirSync(OUT)) fs.rmSync(path.join(OUT, e), { recursive: true, force: true });
 copyDir(path.join(ROOT, 'static'), OUT);
 for (const lang of ['en', 'uk']) {
   write(LANGS[lang].prefix, home(lang));

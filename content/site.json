@@ -2,7 +2,8 @@
   "name": "Pavlo Pirogov",
   "email": "ppnaret@gmail.com",
   "linkedin": "https://www.linkedin.com/in/pavlo-pirogov",
-  "hero_image": "/images/works/ai-campaigns/solene.jpg",
+  "hero_image": "/videos/hero-jewelry.jpg",
+  "hero_video": "/videos/hero-jewelry.mp4",
   "en": {
     "role": "Photo retoucher",
     "hero_title": "Colour‑true retouching for brands that sell",
@@ -424,6 +425,12 @@
       "text_uk": "Видалення об'єктів, колажування та заміна фону — непомітно для ока.",
       "cover": "/images/works/manipulation/remove-01.jpg",
       "works": [
+        {
+          "image": "/videos/funny-removals.jpg",
+          "video": "/videos/funny-removals.mp4",
+          "title_en": "It was never there",
+          "title_uk": "А цього тут і не було"
+        },
         {
           "image": "/images/works/manipulation/remove-01.jpg",
           "title_en": "",

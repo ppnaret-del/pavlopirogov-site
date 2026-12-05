@@ -37,9 +37,14 @@ collections:
             name: linkedin
             widget: string
             required: false
-          - label: Головне фото (праворуч у шапці)
+          - label: Головне фото (праворуч у шапці; для відео — його обкладинка)
             name: hero_image
             widget: image
+          - label: Головне відео (MP4, необов'язково)
+            name: hero_video
+            widget: file
+            required: false
+            hint: Якщо є відео — воно грає замість фото, без звуку й по колу. Бажано до 10 МБ.
           - label: Розділи
             name: categories
             widget: list
@@ -73,7 +78,8 @@ collections:
                 summary: "{{fields.image}}"
                 hint: Перетягуйте, щоб змінити порядок. Назви необов'язкові.
                 fields:
-                  - { label: Зображення, name: image, widget: image }
+                  - { label: Зображення (для відео — обкладинка), name: image, widget: image }
+                  - { label: Відео (MP4, необов'язково, бажано до 10 МБ), name: video, widget: file, required: false }
                   - { label: Назва (англ.), name: title_en, widget: string, required: false }
                   - { label: Назва (укр.), name: title_uk, widget: string, required: false }
           - label: Тексти англійською

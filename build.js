@@ -103,7 +103,9 @@ function home(lang) {
     <p>${esc(t(lang, 'hero_text'))}</p>
     <div class="hero-cta"><a class="btn btn-light" href="#work">${esc(t(lang, 'works_title'))} · ${total}</a><a class="btn btn-ghost" href="#contact">${esc(t(lang, 'cta'))}</a></div>
   </div>
-  <figure class="pick"><img src="${esc(img(site.hero_image || cats[0].cover, 1400))}" alt="" fetchpriority="high"></figure>
+  <figure class="pick">${site.hero_video
+    ? `<video src="${esc(site.hero_video)}" poster="${esc(img(site.hero_image, 1400))}" autoplay muted loop playsinline preload="auto" aria-label="${lang === 'uk' ? 'Відео: ретуш ювелірних виробів' : 'Video: jewelry retouching'}"></video>`
+    : `<img src="${esc(img(site.hero_image || cats[0].cover, 1400))}" alt="" fetchpriority="high">`}</figure>
 </section>
 <section class="work" id="work" aria-labelledby="work-h">
   <h2 id="work-h" class="sr">${esc(t(lang, 'works_title'))}</h2>
@@ -122,6 +124,11 @@ function category(c, lang, idx) {
   const items = c.works.map((w, i) => {
     const title = w['title_' + lang] || w.title_en || '';
     const alt = title || `${catTitle(c, lang)} ${i + 1}`;
+    if (w.video) {
+      return `<a class="shot is-video" href="${esc(w.video)}" data-video="1" data-i="${i}" data-title="${esc(title)}">
+  <video src="${esc(w.video)}" poster="${esc(img(w.image, 900))}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video><i class="play" aria-hidden="true"></i>${title ? `<span>${esc(title)}</span>` : ''}
+</a>`;
+    }
     return `<a class="shot" href="${esc(img(w.image, 2000))}" data-i="${i}" data-title="${esc(title)}">
   <img src="${esc(img(w.image, 900))}" alt="${esc(alt)}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">${title ? `<span>${esc(title)}</span>` : ''}
 </a>`;
@@ -135,6 +142,7 @@ function category(c, lang, idx) {
 <a class="next c-${COLORS.includes(next.color) ? next.color : 'grey'}" href="${catUrl(next, lang)}"><small>${lang === 'uk' ? 'Далі' : 'Next'}</small><b>${esc(catTitle(next, lang))}</b></a>
 <dialog class="lb" aria-label="${lang === 'uk' ? 'Перегляд роботи' : 'Image viewer'}">
   <img alt="">
+  <video controls playsinline loop hidden></video>
   <p class="lb-cap"></p>
   <button class="lb-x" type="button" aria-label="${lang === 'uk' ? 'Закрити' : 'Close'}">×</button>
   <button class="lb-p" type="button" aria-label="${lang === 'uk' ? 'Попередня' : 'Previous'}">‹</button>

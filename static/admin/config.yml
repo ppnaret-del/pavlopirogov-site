@@ -103,6 +103,19 @@ collections:
                   - { label: Відео (MP4, необов'язково, бажано до 10 МБ), name: video, widget: file, required: false }
                   - { label: Назва (англ.), name: title_en, widget: string, required: false }
                   - { label: Назва (укр.), name: title_uk, widget: string, required: false }
+          - label: Відгуки
+            name: reviews
+            widget: list
+            label_singular: відгук
+            required: false
+            collapsed: true
+            summary: "{{fields.name}} — {{fields.text}}"
+            hint: Нові відгуки з сайту приходять у Netlify → Forms → review. Скопіюйте сюди, виправте як треба й збережіть. Перетягуйте, щоб змінити порядок.
+            fields:
+              - { label: Ім'я, name: name, widget: string }
+              - { label: Компанія або посада, name: role, widget: string, required: false }
+              - { label: Текст відгуку, name: text, widget: text }
+              - { label: Сховати з сайту, name: hidden, widget: boolean, default: false, required: false }
           - label: Тексти англійською
             name: en
             widget: object
@@ -124,6 +137,17 @@ collections:
               - { label: "Пошук: опис головної (до ~160 знаків)", name: seo_description, widget: text, required: false }
               - { label: "Пошук: ключові слова через кому", name: seo_keywords, widget: text, required: false }
               - { label: "Пошук: доповнення до опису розділів", name: cat_desc_suffix, widget: string, required: false }
+              - { label: "Відгуки: заголовок", name: reviews_title, widget: string, required: false }
+              - { label: "Відгуки: текст над списком", name: reviews_text, widget: string, required: false }
+              - { label: "Відгуки: текст, коли відгуків ще немає", name: reviews_empty, widget: string, required: false }
+              - { label: "Відгуки: кнопка", name: review_button, widget: string, required: false }
+              - { label: "Форма: поле імені", name: form_name, widget: string, required: false }
+              - { label: "Форма: поле компанії", name: form_role, widget: string, required: false }
+              - { label: "Форма: поле відгуку", name: form_text, widget: string, required: false }
+              - { label: "Форма: поле e-mail", name: form_email, widget: string, required: false }
+              - { label: "Форма: примітка", name: form_note, widget: string, required: false }
+              - { label: "Форма: кнопка надсилання", name: form_send, widget: string, required: false }
+              - { label: "Форма: подяка", name: form_thanks, widget: string, required: false }
           - label: Тексти українською
             name: uk
             widget: object

@@ -30,7 +30,7 @@ const cats = (site.categories || []).filter((c) => c && (c.works || []).length).
 const tgUrl = (h) => { const n = String(h || '').trim().replace(/^@/, '').replace(/^https?:\/\/t\.me\//i, ''); return /^[A-Za-z0-9_]{4,32}$/.test(n) ? `https://t.me/${n}` : ''; };
 const catUrl = (c, lang) => `${LANGS[lang].prefix}work/${c.slug}/`;
 
-function layout({ lang, title, desc, body, alt, ogImage, pageClass = '', jsonLd = null }) {
+function layout({ lang, title, desc, body, alt, ogImage, pageClass = '', jsonLd = null, noindex = false }) {
   const L = LANGS[lang];
   const other = LANGS[L.other];
   const canon = (p) => (SITE_URL ? SITE_URL + p : p);
@@ -41,6 +41,7 @@ function layout({ lang, title, desc, body, alt, ogImage, pageClass = '', jsonLd 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${t(lang, 'seo_keywords') ? `<meta name="keywords" content="${esc(t(lang, 'seo_keywords'))}">` : ''}
 ${site.google_verification ? `<meta name="google-site-verification" content="${esc(site.google_verification)}">` : ''}
 ${site.bing_verification ? `<meta name="msvalidate.01" content="${esc(site.bing_verification)}">` : ''}
@@ -70,6 +71,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
   <nav aria-label="${lang === 'uk' ? 'Головне меню' : 'Main'}">
     <a href="${L.prefix}#work">${esc(t(lang, 'works_title'))}</a>
     <a href="${L.prefix}#about">${esc(t(lang, 'about_title'))}</a>
+    <a class="nav-rev" href="${L.prefix}#reviews">${esc(t(lang, 'reviews_title'))}</a>
     <a href="${L.prefix}#contact">${lang === 'uk' ? 'Контакти' : 'Contact'}</a>
     <span class="lang"><a href="${alt.en}" ${lang === 'en' ? 'aria-current="true"' : ''} hreflang="en">EN</a><a href="${alt.uk}" ${lang === 'uk' ? 'aria-current="true"' : ''} hreflang="uk">UA</a></span>
   </nav>
@@ -129,7 +131,8 @@ function home(lang) {
 <section class="about" id="about">
   <h2>${esc(t(lang, 'about_title'))}</h2>
   <p>${esc(t(lang, 'about_text'))}</p>
-</section>`;
+</section>
+${reviews(lang)}`;
   const displayName = lang === 'uk' && site.name_uk ? `${site.name_uk} (${site.name})` : site.name;
   const abs = (p) => (SITE_URL ? SITE_URL + p : p);
   // Structured data: tells search engines this is a person offering retouching services.
@@ -149,6 +152,47 @@ function home(lang) {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: t(lang, 'works_title'), itemListElement: cats.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: catTitle(c, lang), description: catText(c, lang) } })) },
   };
   return layout({ lang, title: t(lang, 'seo_title') || `${displayName} — ${t(lang, 'role')}`, desc: t(lang, 'seo_description') || t(lang, 'hero_text'), body, alt: { en: '/', uk: '/uk/' }, ogImage: site.hero_image, pageClass: 'home', jsonLd });
+}
+
+// Reviews: published ones come from content/site.json (edited in /admin).
+// Visitors' submissions go to Netlify Forms, never straight onto the page — the owner reads, corrects and publishes them.
+function reviews(lang) {
+  const list = (site.reviews || []).filter((r) => r && r.text && !r.hidden);
+  const L = LANGS[lang];
+  const uk = lang === 'uk';
+  const cards = list.map((r, i) => `<figure class="rev c-${['lavender', 'butter', 'mint', 'grey'][i % 4]}">
+    <blockquote>${esc(r.text)}</blockquote>
+    <figcaption><b>${esc(r.name || '')}</b>${r.role ? `<span>${esc(r.role)}</span>` : ''}</figcaption>
+  </figure>`).join('');
+  return `<section class="reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="rev-head">
+    <h2 id="rev-h">${esc(t(lang, 'reviews_title'))}</h2>
+    <p>${esc(list.length ? t(lang, 'reviews_text') : t(lang, 'reviews_empty'))}</p>
+    <button class="btn btn-dark" type="button" data-review-open>${esc(t(lang, 'review_button'))}</button>
+  </div>
+  ${list.length ? `<div class="rev-list">${cards}</div>` : ''}
+</section>
+<dialog class="rv" aria-labelledby="rv-h">
+  <form name="review" method="POST" action="${L.prefix}thanks/" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="review">
+    <input type="hidden" name="lang" value="${lang}">
+    <p class="sr"><label>Do not fill this in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <h2 id="rv-h">${esc(t(lang, 'review_button'))}</h2>
+    <label>${esc(t(lang, 'form_name'))}<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>${esc(t(lang, 'form_role'))}<input name="role" maxlength="120" autocomplete="organization-title"></label>
+    <label>${esc(t(lang, 'form_text'))}<textarea name="text" required minlength="10" maxlength="1500" rows="5"></textarea></label>
+    <label>${esc(t(lang, 'form_email'))}<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <p class="rv-note">${esc(t(lang, 'form_note'))}</p>
+    <div class="rv-act"><button class="btn btn-dark" type="submit">${esc(t(lang, 'form_send'))}</button><span class="rv-msg" role="status" data-ok="${esc(t(lang, 'form_thanks'))}" data-err="${uk ? 'Не вдалося надіслати. Спробуйте ще раз або напишіть мені на пошту.' : 'Could not send. Please try again or email me.'}"></span></div>
+    <button class="rv-x" type="button" aria-label="${uk ? 'Закрити' : 'Close'}">×</button>
+  </form>
+</dialog>`;
+}
+
+function thanks(lang) {
+  const L = LANGS[lang];
+  const body = `<section class="about thanks"><h1>${esc(t(lang, 'form_thanks'))}</h1><p><a class="btn btn-dark" href="${L.prefix}">← ${esc(t(lang, 'back'))}</a></p></section>`;
+  return layout({ lang, title: `${t(lang, 'form_thanks')} — ${site.name}`, desc: '', body, alt: { en: '/thanks/', uk: '/uk/thanks/' }, pageClass: 'thanks', noindex: true });
 }
 
 function category(c, lang, idx) {
@@ -204,6 +248,7 @@ copyDir(path.join(ROOT, 'static'), OUT);
 for (const lang of ['en', 'uk']) {
   write(LANGS[lang].prefix, home(lang));
   cats.forEach((c, i) => write(catUrl(c, lang), category(c, lang, i)));
+  write(LANGS[lang].prefix + 'thanks/', thanks(lang));
 }
 const urls = ['en', 'uk'].flatMap((l) => [LANGS[l].prefix, ...cats.map((c) => catUrl(c, l))]);
 // Sitemap with EN/UA alternates and the images of each page; robots.txt points crawlers at it and away from /admin.

@@ -70,3 +70,29 @@
     x0 = null;
   });
 })();
+
+// Review form: opens in a dialog and sends to Netlify Forms without leaving the page.
+(() => {
+  const dlg = document.querySelector('.rv');
+  const open = document.querySelector('[data-review-open]');
+  if (!dlg || !open) return;
+  const form = dlg.querySelector('form');
+  const msg = dlg.querySelector('.rv-msg');
+  const send = form.querySelector('[type=submit]');
+  if (typeof dlg.showModal !== 'function') { open.hidden = true; return; }
+  open.addEventListener('click', () => { msg.textContent = ''; dlg.showModal(); });
+  dlg.querySelector('.rv-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    send.disabled = true;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      form.reset();
+      msg.textContent = msg.dataset.ok;
+      setTimeout(() => dlg.open && dlg.close(), 2600);
+    } catch { msg.textContent = msg.dataset.err; }
+    send.disabled = false;
+  });
+})();

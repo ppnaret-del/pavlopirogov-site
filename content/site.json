@@ -7,6 +7,7 @@
   "telegram": "@PavloRetoucher",
   "hero_image": "/videos/hero-jewelry.jpg",
   "hero_video": "/videos/hero-jewelry.mp4",
+  "reviews": [],
   "en": {
     "role": "Photo retoucher",
     "hero_title": "Colour‑true retouching for brands that sell",
@@ -23,7 +24,18 @@
     "seo_title": "Pavlo Pirogov — Photo Retoucher | Beauty, Jewelry & E‑commerce Retouching",
     "seo_description": "Professional photo retouching by Pavlo Pirogov: beauty and portrait retouching, jewelry and watch retouching, Amazon e‑commerce images, ghost mannequin, photo restoration and AI campaigns. Freelance, worldwide.",
     "seo_keywords": "photo retoucher, photo retouching, retouching services, beauty retouching, portrait retouching, skin retouching, jewelry retouching, watch retouching, product photo editing, e-commerce photo editing, Amazon listing images, ghost mannequin, photo restoration, photo manipulation, background removal, AI product photos, freelance retoucher",
-    "cat_desc_suffix": "Retouching portfolio of Pavlo Pirogov."
+    "cat_desc_suffix": "Retouching portfolio of Pavlo Pirogov.",
+    "reviews_title": "Reviews",
+    "reviews_text": "What clients say about working together.",
+    "reviews_empty": "Worked with me? I would be grateful for a few words about it.",
+    "review_button": "Leave a review",
+    "form_name": "Your name",
+    "form_role": "Company or role (optional)",
+    "form_text": "Your review",
+    "form_email": "E‑mail (optional, not published)",
+    "form_note": "Your review will appear on the site after a quick check.",
+    "form_send": "Send",
+    "form_thanks": "Thank you! Your review has been sent."
   },
   "uk": {
     "role": "Ретушер фотографій",
@@ -41,7 +53,18 @@
     "seo_title": "Павло Пирогов — ретушер фотографій | Б'юті, ювелірна та предметна ретуш",
     "seo_description": "Професійна ретуш фото від Павла Пирогова: б'юті та портретна ретуш, ретуш ювелірних виробів і годинників, фото для маркетплейсів, манекен-невидимка, реставрація старих фото та AI-кампанії. Працюю віддалено.",
     "seo_keywords": "ретушер, ретуш фото, ретуш фотографій, обробка фото, б'юті ретуш, портретна ретуш, ретуш шкіри, ретуш ювелірних виробів, предметна ретуш, фото для маркетплейсів, інфографіка для маркетплейсів, манекен-невидимка, реставрація фото, фотоманіпуляція, видалення фону, ретушер онлайн",
-    "cat_desc_suffix": "Портфоліо ретушера Павла Пирогова."
+    "cat_desc_suffix": "Портфоліо ретушера Павла Пирогова.",
+    "reviews_title": "Відгуки",
+    "reviews_text": "Що кажуть клієнти про співпрацю.",
+    "reviews_empty": "Працювали зі мною? Буду вдячний за кілька слів про це.",
+    "review_button": "Залишити відгук",
+    "form_name": "Ваше ім'я",
+    "form_role": "Компанія або посада (необов'язково)",
+    "form_text": "Ваш відгук",
+    "form_email": "E‑mail (необов'язково, не публікується)",
+    "form_note": "Відгук з'явиться на сайті після перевірки.",
+    "form_send": "Надіслати",
+    "form_thanks": "Дякую! Ваш відгук надіслано."
   },
   "categories": [
     {
